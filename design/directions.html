@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forja — 3 design directions (mockups only)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e6e1;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#222;padding:32px 24px 64px}
+h1{font:700 26px "Segoe UI Variable Display","Segoe UI",sans-serif;margin-bottom:4px}
+.sub{color:#666;margin-bottom:28px;font-size:14px}
+.dir{margin-bottom:56px}
+.dir h2{font:700 20px "Segoe UI Variable Display","Segoe UI",sans-serif}
+.dir p.why{color:#555;font-size:14px;max-width:760px;margin:4px 0 14px}
+.row{display:flex;gap:22px;flex-wrap:wrap}
+.cap{font-size:12px;color:#777;margin:6px 4px 0;text-align:center}
+/* phone frame */
+.ph{width:390px;height:790px;border-radius:44px;overflow:hidden;position:relative;border:8px solid #111;box-shadow:0 14px 40px rgba(0,0,0,.25);background:var(--bg);color:var(--ink);font-family:var(--body)}
+.ph .in{position:absolute;inset:0;padding:48px 18px 96px;overflow:hidden}
+.sb{position:absolute;top:14px;left:26px;right:26px;display:flex;justify-content:space-between;font:600 13px var(--body);z-index:3}
+.disp{font-family:var(--disp)}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}
+.brand{font:700 26px var(--disp);letter-spacing:var(--ls)}
+.chip{font:600 12px var(--body);padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.mute{color:var(--mute)}
+.small{font-size:12px}
+.week{display:flex;justify-content:space-between;margin:0 2px 14px}
+.week div{text-align:center;font:600 11px var(--body);color:var(--mute)}
+.week i{display:block;width:34px;height:34px;border-radius:var(--rs);margin-top:5px;background:var(--card);border:1px solid var(--line);font:700 13px var(--disp);font-style:normal;line-height:32px;color:var(--mute)}
+.week .done i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.week .now i{border:2px solid var(--acc);color:var(--ink)}
+.hero{position:relative;overflow:hidden;margin-bottom:12px;padding:18px}
+.hero .glow{position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--g1),transparent 65%);opacity:var(--go)}
+.hero h2{font:700 38px/1 var(--disp);letter-spacing:var(--ls);margin:4px 0 2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.tag{font:600 11px var(--body);padding:5px 10px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:var(--rb);background:var(--acc);color:var(--onacc);font:700 16px var(--body);border:0;position:relative;box-shadow:var(--bsh)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.ex:first-child{border-top:0}
+.badge{width:40px;height:40px;border-radius:var(--rs);flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.badge svg{width:24px;height:24px}
+.ex b{font:600 15px var(--body);display:block}
+.ex span{font-size:12px;color:var(--mute)}
+.ex .r{margin-left:auto;font:700 15px var(--disp);color:var(--c)}
+.nav{position:absolute;left:14px;right:14px;bottom:16px;height:66px;border-radius:var(--rn);background:var(--nav);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:0 8px;box-shadow:var(--sh)}
+.nav div{font:600 11px var(--body);color:var(--mute);text-align:center;width:70px}
+.nav div.on{color:var(--ink)}
+.nav div svg{display:block;margin:0 auto 3px;width:22px;height:22px}
+.nav div.on svg{color:var(--acc)}
+.plus{width:50px;height:50px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:700 28px/1 var(--body);box-shadow:var(--bsh)}
+/* tracker */
+.fig{height:210px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:center;margin:8px 0 12px}
+.fig .glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--g1),transparent 62%);opacity:var(--go)}
+.fig svg{position:relative;height:190px}
+.pills{display:flex;gap:8px;margin-bottom:12px}
+.pill{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.pill.d{background:var(--acc)} .pill.n{background:color-mix(in srgb,var(--acc) 45%,transparent)}
+.stepper{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.sbtn{width:64px;height:64px;border-radius:var(--rs2);background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:600 32px/1 var(--body)}
+.big{font:700 96px/0.9 var(--disp);text-align:center;letter-spacing:var(--ls)}
+.big small{display:block;font:600 12px var(--body);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.beat{display:flex;gap:8px;align-items:center;justify-content:center;font:600 13px var(--body);color:var(--c);margin-bottom:12px}
+/* progress */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat{padding:14px}
+.stat .v{font:700 40px/1 var(--disp);letter-spacing:var(--ls)}
+.stat .l{font-size:12px;color:var(--mute);margin-top:4px}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:10px}
+.dots i{aspect-ratio:1;border-radius:var(--dr);background:var(--line)}
+.dots i.a{background:var(--c1)} .dots i.b{background:var(--c2)} .dots i.c{background:var(--c3)} .dots i.d{background:var(--c4)}
+.dots i.t{outline:2px solid var(--ink);outline-offset:1px}
+.chart{width:100%;height:96px;margin-top:6px}
+.sl{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sl:first-of-type{border-top:0}
+.sl .n{font:700 15px var(--disp)}
+.up{color:var(--c);font-size:12px;font-weight:600;margin-left:6px}
+/* ===== A: Ember ===== */
+.A{--bg:#0e0b09;--ink:#f7efe6;--mute:#9a8f84;--card:#1a1512;--line:#2c241e;--nav:#1a1512;--acc:#ff7a21;--onacc:#1d0c00;--r:26px;--rs:14px;--rs2:20px;--rb:22px;--rn:34px;--dr:50%;--sh:none;--bsh:0 8px 28px -6px rgba(255,122,33,.55);--g1:rgba(255,122,33,.55);--go:.9;--ls:-.01em;--disp:"Bahnschrift","Segoe UI Variable Display",sans-serif;--body:"Segoe UI Variable Text","Segoe UI",sans-serif;--c1:#5a2a0e;--c2:#a8480f;--c3:#ff7a21;--c4:#ffb066}
+.A .hero{background:linear-gradient(160deg,#2a1608,#1a1512 60%)}
+/* ===== B: Anvil ===== */
+.B{--bg:#151618;--ink:#eceae6;--mute:#8d9096;--card:#1e2023;--line:#2e3135;--nav:#1e2023;--acc:#ff5a1f;--onacc:#150700;--r:10px;--rs:6px;--rs2:10px;--rb:8px;--rn:12px;--dr:3px;--sh:none;--bsh:none;--g1:rgba(255,90,31,.0);--go:0;--ls:0;--disp:"Bahnschrift","Segoe UI Variable Display",sans-serif;--body:"Segoe UI Variable Text","Segoe UI",sans-serif;--c1:#33261f;--c2:#7a3a1c;--c3:#d4501f;--c4:#ff8a52}
+.B .brand,.B .hero h2,.B .big{text-transform:uppercase;font-weight:700}
+.B .hero{border-left:4px solid var(--acc)}
+.B .nav{border-radius:12px}
+.B .plus{border-radius:8px}
+/* ===== C: Linen ===== */
+.C{--bg:#f3eee6;--ink:#1c1a17;--mute:#7b7468;--card:#fffdf9;--line:#e4dccf;--nav:#fffdf9;--acc:#b8501c;--onacc:#fff6ee;--r:22px;--rs:12px;--rs2:18px;--rb:18px;--rn:30px;--dr:6px;--sh:0 1px 2px rgba(60,40,20,.06),0 10px 24px -14px rgba(60,40,20,.25);--bsh:0 10px 22px -10px rgba(184,80,28,.6);--g1:rgba(184,80,28,.18);--go:1;--ls:-.02em;--disp:"Segoe UI Variable Display","Segoe UI",sans-serif;--body:"Segoe UI Variable Text","Segoe UI",sans-serif;--c1:#efe2d2;--c2:#e2b48e;--c3:#c9743a;--c4:#8f3a10}
+.C .brand,.C .hero h2,.C .big,.C .stat .v{font-weight:600}
+.C .sb{color:#1c1a17}
+</style></head><body>
+<h1>Forja — 3 design directions</h1>
+<p class="sub">Mockups only. Nothing in the real app has changed. Each direction shows three screens: Today, Set tracker, Progress. Numbers and figures are samples.</p>
+<div id="out"></div>
+<script>
+var ICON={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+ prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg>',
+ leg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c0 6-2 8-2 12l1 6M15 3c0 6 2 8 2 12l-1 6"/></svg>',
+ core:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="4"/><path d="M7 9h10M7 15h10M12 3v18"/></svg>',
+ glute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-4-2-8 1-7 6s5 8 7 8 6-3 7-8-3-8-7-6z"/></svg>',
+ calf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3c-3 4-3 8 0 11l-1 7M14 3c3 4 3 8 0 11l1 7"/></svg>'
+};
+var COL={A:{leg:'#ffb43a',glute:'#ff6f91',core:'#4da8ff',calf:'#ff7a21'},B:{leg:'#ff5a1f',glute:'#ff5a1f',core:'#ff5a1f',calf:'#ff5a1f'},C:{leg:'#b8501c',glute:'#a0436a',core:'#3a6b9a',calf:'#5f7a3a'}};
+function fig(c){return '<svg viewBox="0 0 120 190"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="22" r="14" fill="'+c+'" fill-opacity=".25" stroke="'+c+'" stroke-width="3"/><path d="M60 38v52" stroke="currentColor" stroke-width="16" opacity=".85"/><path d="M60 46l-30 24M60 46l30 22" stroke="currentColor" stroke-width="9" opacity=".85"/><path d="M60 90l-22 36 4 46M60 90l30 30-6 52" stroke="'+c+'" stroke-width="13"/><circle cx="60" cy="100" r="11" fill="'+c+'" stroke="none" opacity=".9"/></g></svg>'}
+function nav(on){var t=[['today','Today'],['plan','Plan'],['prog','Progress']];var h='<div class="nav">';t.forEach(function(x,i){h+='<div class="'+(x[0]===on?'on':'')+'">'+ICON[x[0]]+x[1]+'</div>';if(i===0)h+=''});h+='<div style="width:auto"><span class="plus">+</span></div></div>';return h}
+function sb(){return '<div class="sb"><span>9:41</span><span>● ● ▮</span></div>'}
+function today(k){var C=COL[k];
+ var W=['M','T','W','T','F','S','S'],ds=['done','now','','','','',''];
+ var wk='<div class="week">'+W.map(function(d,i){var s=['done','now','rest','','','rest','rest'][i];return '<div class="'+(s==='rest'?'':s)+'">'+d+'<i>'+(s==='done'?'✓':s==='rest'?'–':[16,17,18,19,20,21,22][i])+'</i></div>'}).join('')+'</div>';
+ var ex=[['Split squat','3 × 10 each','leg'],['Single-leg RDL','3 × 10 each','glute'],['Glute bridge','3 × 15','glute'],['Calf raise','3 × 20','calf'],['Hollow hold','3 × 30 s','core']];
+ return '<div class="in">'+sb()+'<div class="top"><span class="brand">Forja</span><span class="chip">🔥 6 day streak</span></div>'+wk+
+ '<div class="card hero"><div class="glow"></div><span class="small mute">TUESDAY · WEEK 2 OF 4</span><h2>Lower A</h2><span class="small mute">5 exercises · about 40 min</span><div class="tags"><span class="tag" style="--c:'+C.leg+'">Quads</span><span class="tag" style="--c:'+C.glute+'">Glutes</span><span class="tag" style="--c:'+C.core+'">Core</span></div><div class="btn">Start workout</div></div>'+
+ '<div class="card" style="padding:6px 16px">'+ex.map(function(e){return '<div class="ex" style="--c:'+C[e[2]]+'"><span class="badge" style="color:'+C[e[2]]+'">'+ICON[e[2]]+'</span><div><b>'+e[0]+'</b><span>'+e[1]+'</span></div></div>'}).join('')+'</div>'+nav('today')+'</div>'}
+function tracker(k){var C=COL[k];
+ return '<div class="in">'+sb()+'<div class="top"><span class="chip">‹ Lower A</span><span class="chip">Exercise 1 of 5</span></div>'+
+ '<div style="font:700 28px var(--disp);letter-spacing:var(--ls);margin:2px 0 2px">Split squat</div><span class="small mute">Each leg · back foot on a chair</span>'+
+ '<div class="fig" style="--c:'+C.leg+'"><div class="glow"></div>'+fig(C.leg)+'</div>'+
+ '<div class="pills"><span class="pill d"></span><span class="pill n"></span><span class="pill"></span></div>'+
+ '<div class="stepper"><span class="sbtn">−</span><div class="big num">10<small>Reps · set 2 of 3</small></div><span class="sbtn">+</span></div>'+
+ '<div class="beat" style="--c:'+C.leg+'">▲ Last time 9 — beat it</div>'+
+ '<div class="btn">Complete set</div><div class="cap mute" style="margin-top:10px;color:var(--mute)">Rest 1:30 starts automatically</div></div>'}
+function progress(k){var C=COL[k];
+ var d='';var lv=[0,1,2,3,4,0,0, 2,3,0,3,4,0,0, 3,4,0,3,4,0,0, 4,4,0,4,0,0,0];
+ for(var i=0;i<28;i++){var v=lv[i];d+='<i class="'+(v?'abcd'[v-1]:'')+(i===22?' t':'')+'"></i>'}
+ return '<div class="in">'+sb()+'<div class="top"><span class="brand">Progress</span><span class="chip">December</span></div>'+
+ '<div class="grid2"><div class="card stat"><div class="v num">6</div><div class="l">Day streak</div></div><div class="card stat"><div class="v num">14</div><div class="l">Workouts this month</div></div></div>'+
+ '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><b style="font-size:14px">Last 4 weeks</b><span class="small mute">13 of 16</span></div><div class="dots">'+d+'</div></div>'+
+ '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">Body weight</b><span class="num" style="font-size:20px;font-weight:700">168.4 <small class="mute" style="font-size:12px">lb</small></span></div>'+
+ '<svg class="chart" viewBox="0 0 300 96" preserveAspectRatio="none"><defs><linearGradient id="f'+k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs><path d="M0 70 L50 64 L100 66 L150 50 L200 44 L250 34 L300 24 L300 96 L0 96Z" fill="url(#f'+k+')"/><path d="M0 70 L50 64 L100 66 L150 50 L200 44 L250 34 L300 24" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="300" cy="24" r="5" fill="var(--acc)"/></svg></div>'+
+ '<div class="card" style="padding:6px 16px"><div class="sl"><span>Split squat</span><span class="n">10 × 3<span class="up" style="--c:var(--acc)">▲ +1</span></span></div><div class="sl"><span>Push-ups</span><span class="n">18 × 3<span class="up" style="--c:var(--acc)">▲ +2</span></span></div></div>'+nav('prog')+'</div>'}
+var DIR=[
+ ['A','Ember','Closest to your reference. Warm near-black, one glowing color per muscle group, chunky rounded tiles, a dot-grid that fills in as you train, a big round + button. Orange-led, so it looks nothing like Dad’s lime.'],
+ ['B','Anvil','A serious training-log feel. Graphite and steel, hairline edges, tight corners, big condensed numbers, one molten-orange accent and no glow. Fastest to read mid-set.'],
+ ['C','Linen','Light and premium. Warm paper, ink-black type, copper accent, soft shadows. Readable in a bright gym or outside. The only light option, so it is the most different from Dad’s app.']];
+var h='';DIR.forEach(function(d){h+='<section class="dir"><h2>'+d[0]+' · '+d[1]+'</h2><p class="why">'+d[3]+d[2]+'</p><div class="row">'+
+ [['Today',today],['Set tracker',tracker],['Progress',progress]].map(function(s){return '<div><div class="ph '+d[0]+'">'+s[1](d[0])+'</div><div class="cap">'+s[0]+'</div></div>'}).join('')+'</div></section>'});
+document.getElementById('out').innerHTML=h.replace(/undefined/g,'');
+</script></body></html>

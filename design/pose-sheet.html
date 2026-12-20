@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Forja pose sheet (dev only)</title>
+<style>body{margin:0;background:#0c0809;color:#ccc;font:11px sans-serif}.g{display:grid;grid-template-columns:repeat(8,150px);gap:4px;padding:4px}canvas{width:150px;height:130px;background:#120b0d;display:block}div.c{position:relative}span{position:absolute;left:3px;top:2px}</style>
+<div class="g" id="g"></div>
+<script src="../app/js/figure.js"></script><script src="../app/js/exercises.js"></script>
+<script>
+var q=new URLSearchParams(location.search),yaw=+(q.get('yaw')||0);
+var D=ForjaData,g=document.getElementById('g');
+Object.keys(D.EX).forEach(function(id){[0,1].forEach(function(u){var d=document.createElement('div');d.className='c';d.innerHTML='<canvas></canvas><span>'+id+(u?' b':' a')+'</span>';g.appendChild(d);Figure.draw(d.firstChild,D.EX[id].fig,u,yaw,{weights:D.EX[id].db})})});
+</script>

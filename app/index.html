@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forja</title>
+<meta name="theme-color" content="#0c0809">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forja">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/forja.css">
+</head>
+<body>
+<div class="app">
+  <div class="shell">
+    <header class="top">
+      <div class="logo">Forja</div>
+      <div class="top-r">
+        <button class="round" type="button" id="gearBtn" aria-label="Settings"></button>
+      </div>
+    </header>
+    <main class="view" id="view" tabindex="-1"></main>
+    <div class="cam scanov" id="scanOv" hidden role="status" aria-live="polite"><div class="scanpic"><canvas id="scanCv"></canvas></div><div class="scanbox" id="scanBox"><div class="spin" id="scanSpin"></div><b id="scanTtl">Reading your face</b><p id="scanTxt">Measuring on this phone. Nothing is uploaded.</p><ul class="rows" id="scanRows"></ul><button class="btn" type="button" id="scanDone" hidden>Done</button></div></div>
+    <div class="cam" id="cam" hidden><video id="camV" playsinline muted></video><canvas id="camCv"></canvas><div class="oval" id="camOval"></div><p class="hint" id="camHint">Fit your face in the oval. Look straight ahead, neutral face.</p><div class="camBar"><button class="btn quiet" type="button" id="camX">Cancel</button><button class="btn" type="button" id="camGo">Take photo</button></div></div>
+    <input type="file" id="file" accept="image/*" capture="user" hidden>
+    <nav class="bar-nav" id="nav" aria-label="Main"></nav>
+  </div>
+</div>
+<script src="js/exercises.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/face.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

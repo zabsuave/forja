@@ -1,0 +1,15 @@
+# Secrets: never commit these
+.env
+.env.*
+*.key
+*.pem
+
+# Netlify local link and tooling
+.netlify/
+app/.netlify/
+node_modules/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
